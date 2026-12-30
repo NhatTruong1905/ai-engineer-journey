@@ -1,0 +1,10 @@
+node_modules
+.next
+package-lock.json
+AI_ENGINEER_ROADMAP.md
+AGENTS.md
+CONTRIBUTING.md
+test-results
+playwright-report
+coverage
+next-env.d.ts
