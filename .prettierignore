@@ -6,6 +6,9 @@ docs/product/AI_ENGINEER_ROADMAP.md
 AGENTS.md
 docs/contributing/CONTRIBUTING.md
 test-results
+.impeccable/mocks
+.impeccable/review
+docs/product/.impeccable
 playwright-report
 .playwright-mcp
 coverage

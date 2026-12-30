@@ -9,7 +9,7 @@ export default function MinutesChart({ days }: { days: { date: string; minutes: 
     >
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <BarChart data={days} margin={{ left: -25, right: 5, top: 10, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#2b2b31" strokeDasharray="3 5" />
+          <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
           <XAxis
             dataKey="date"
             tickFormatter={(d) =>
@@ -18,29 +18,29 @@ export default function MinutesChart({ days }: { days: { date: string; minutes: 
                 timeZone: 'UTC',
               })
             }
-            tick={{ fill: '#a5a5b0', fontSize: 11 }}
+            tick={{ fill: 'var(--muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             allowDecimals={false}
-            tick={{ fill: '#a5a5b0', fontSize: 11 }}
+            tick={{ fill: 'var(--muted)', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
           />
           <Tooltip
-            cursor={{ fill: '#ffffff08' }}
+            cursor={{ fill: 'var(--hover)' }}
             contentStyle={{
-              background: '#202024',
-              border: '1px solid #45454d',
+              background: 'var(--panel)',
+              border: '1px solid var(--border)',
               borderRadius: 8,
-              color: '#fff',
+              color: 'var(--text)',
             }}
             formatter={(v) => [`${v} min`, 'Study time']}
           />
           <Bar
             dataKey="minutes"
-            fill="#fa873e"
+            fill="var(--accent)"
             radius={[4, 4, 0, 0]}
             maxBarSize={34}
             isAnimationActive={false}

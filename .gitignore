@@ -7,6 +7,9 @@ coverage/
 playwright-report/
 .playwright-mcp/
 test-results/
+.impeccable/mocks/
+.impeccable/review/
+docs/product/.impeccable/
 *.tsbuildinfo
 next-env.d.ts
 .env*

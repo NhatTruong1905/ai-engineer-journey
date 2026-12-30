@@ -27,6 +27,7 @@ import { NotesView, ResourcesView, ProjectsView } from './content-views';
 import { SettingsView } from './settings-view';
 import { SessionsView, SessionEditor } from './sessions-view';
 import { metrics, activity } from '@/lib/domain';
+import { ThemeToggle } from './theme-toggle';
 
 export const sections = [
   'dashboard',
@@ -143,7 +144,6 @@ export function Workspace({ section }: { section: Section }) {
           ))}
         </nav>
         <div className="sidebar-journey">
-          <span className="eyebrow">A LITTLE EVERY DAY</span>
           <h3>
             Your future starts
             <br />
@@ -201,6 +201,7 @@ export function Workspace({ section }: { section: Section }) {
             <strong>{label}</strong>
           </div>
           <div className="topbar-right">
+            <ThemeToggle />
             <span className="local-indicator">
               <span className="online-dot" />
               Local workspace
@@ -238,9 +239,6 @@ export function Workspace({ section }: { section: Section }) {
             <>
               <div className="page-heading">
                 <div>
-                  <div className="eyebrow">
-                    MY AI ENGINEERING JOURNEY <span className="eyebrow-line" />
-                  </div>
                   <h1>{section === 'dashboard' ? 'Small steps. Real progress.' : label}</h1>
                   <p>
                     {
