@@ -46,3 +46,9 @@ App Router shell → client workspace/views → domain helpers + Zod schema → 
 ## Trạng thái
 
 Đã hoàn tất MVP M1–M4 và kiểm tra production build, lint, typecheck, 19 unit tests, 30 E2E cases trên Chromium desktop/mobile. Kết quả, phạm vi kiểm tra và giới hạn nằm trong [PROGRESS.md](../progress/PROGRESS.md). M5–M6 là các giai đoạn tiếp theo, chưa triển khai.
+
+## Đợt cải tiến sau MVP
+
+Theo yêu cầu tiếp theo, ưu tiên cải thiện giao diện học và tích hợp Supabase để lưu study sessions. Chi tiết thứ tự công việc, phạm vi đồng bộ, schema dự kiến, migration và tiêu chí nghiệm thu nằm trong [UI_SUPABASE_PLAN.md](UI_SUPABASE_PLAN.md). Phương án đề xuất cho đợt đầu là Next.js kết nối Supabase SDK với Auth/RLS; FastAPI vẫn giữ vai trò bài thực hành và backend mở rộng ở giai đoạn học sau.
+
+Đây là kế hoạch bổ sung; giao diện mới và kết nối database chưa được triển khai.
