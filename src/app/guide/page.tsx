@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { ThemeToggle } from '@/components/theme-toggle';
 export const metadata = { title: 'Bắt đầu Stage 1 | AI Engineer Journey' };
 export default function GuidePage() {
   return (
     <main className="guide" lang="vi">
       <Link href="/">← Về dashboard</Link>
+      <ThemeToggle />
       <div className="eyebrow" style={{ marginTop: 35 }}>
         HƯỚNG DẪN HỌC · STAGE 1
       </div>
@@ -36,7 +38,7 @@ export default function GuidePage() {
           hỏi còn vướng.
         </li>
       </ol>
-      <pre>
+      <pre tabIndex={0} role="region" aria-label="Lệnh tạo môi trường Python">
         <code>
           {
             'mkdir python-learning\ncd python-learning\npython -m venv .venv\n# PowerShell: gọi trực tiếp Python trong môi trường\n.\\.venv\\Scripts\\python.exe --version\n# macOS/Linux:\n# .venv/bin/python --version'

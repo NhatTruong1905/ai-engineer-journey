@@ -54,7 +54,7 @@ export function Dashboard({ onLog }: { onLog: () => void }) {
             <span>/ {topics.length}</span>
           </div>
           <small>
-            <span className="orange-text">{stats.inProgress} in progress</span> · Keep the momentum
+            <span className="accent-text">{stats.inProgress} in progress</span> · Keep the momentum
           </small>
         </article>
         <article className="stat-card">
@@ -85,10 +85,40 @@ export function Dashboard({ onLog }: { onLog: () => void }) {
         </article>
       </div>
       <div className="dashboard-primary">
+        <section className="next-card">
+          <span className="next-stage">
+            STAGE {nextStage?.number ?? '—'} · {nextStage?.branch.toUpperCase() ?? 'COMPLETE'}
+          </span>
+          <h2>{stats.next?.title ?? 'You made it through the roadmap.'}</h2>
+          <p>
+            {stats.next?.description ??
+              'Keep revisiting your projects and practicing what you learned.'}
+          </p>
+          {stats.next && (
+            <>
+              <div className="next-practice">
+                <h3>Your first practice task</h3>
+                <p>{stats.next.acceptanceCriteria[0]}</p>
+              </div>
+              <div className="next-time">
+                <Clock3 size={14} />
+                About {stats.next.estimatedHours} hours · At your pace
+              </div>
+              <Button asChild>
+                <Link href={`/roadmap?topic=${stats.next.id}`}>
+                  {topicStatus(state, stats.next.id) === 'in-progress'
+                    ? 'Continue learning'
+                    : 'Explore topic'}
+                  <ArrowRight size={17} />
+                </Link>
+              </Button>
+            </>
+          )}
+        </section>
+
         <section className="panel roadmap-summary">
           <div className="panel-heading">
             <div>
-              <span className="eyebrow">THE BIG PICTURE</span>
               <h2>Your learning path</h2>
             </div>
             <Link className="text-link" href="/roadmap">
@@ -139,70 +169,38 @@ export function Dashboard({ onLog }: { onLog: () => void }) {
             </span>
           </div>
         </section>
-        <div className="dashboard-side">
-          <section className="next-card">
-            <div className="next-card-top">
-              <span className="tag">YOUR NEXT STEP</span>
-              <BookOpen size={21} />
-            </div>
-            <span className="next-stage">
-              STAGE {nextStage?.number ?? '—'} · {nextStage?.branch.toUpperCase() ?? 'COMPLETE'}
-            </span>
-            <h2>{stats.next?.title ?? 'You made it through the roadmap.'}</h2>
-            <p>
-              {stats.next?.description ??
-                'Keep revisiting your projects and practicing what you learned.'}
-            </p>
-            {stats.next && (
-              <>
-                <div className="next-time">
-                  <Clock3 size={14} />
-                  About {stats.next.estimatedHours} hours · At your pace
-                </div>
-                <Button asChild>
-                  <Link href={`/roadmap?topic=${stats.next.id}`}>
-                    {topicStatus(state, stats.next.id) === 'in-progress'
-                      ? 'Continue learning'
-                      : 'Explore topic'}
-                    <ArrowRight size={17} />
-                  </Link>
-                </Button>
-              </>
-            )}
-          </section>
-          <section className="panel daily-goal">
-            <div className="panel-heading">
-              <h3>Make time for growth</h3>
-              <span className="icon-tile">
-                <Flame size={18} />
-              </span>
-            </div>
-            <p>
-              <strong>{study.todayMinutes}</strong> / {state.settings.dailyGoalMinutes} min today
-            </p>
-            <ProgressBar
-              value={Math.min(
-                100,
-                Math.round((study.todayMinutes / state.settings.dailyGoalMinutes) * 100),
-              )}
-              label="Daily study goal"
-            />
-            <small>
-              {study.todayMinutes >= state.settings.dailyGoalMinutes
-                ? 'Daily goal reached. Well done.'
-                : 'Even a little practice moves you forward.'}
-            </small>
-            <button className="text-link" onClick={onLog}>
-              Log your time
-              <ArrowRight size={15} />
-            </button>
-          </section>
-        </div>
       </div>
+
+      <section className="panel daily-goal">
+        <div className="panel-heading">
+          <h3>Make time for growth</h3>
+          <span className="icon-tile">
+            <Flame size={18} />
+          </span>
+        </div>
+        <p>
+          <strong>{study.todayMinutes}</strong> / {state.settings.dailyGoalMinutes} min today
+        </p>
+        <ProgressBar
+          value={Math.min(
+            100,
+            Math.round((study.todayMinutes / state.settings.dailyGoalMinutes) * 100),
+          )}
+          label="Daily study goal"
+        />
+        <small>
+          {study.todayMinutes >= state.settings.dailyGoalMinutes
+            ? 'Daily goal reached. Well done.'
+            : 'Even a little practice moves you forward.'}
+        </small>
+        <button className="text-link" onClick={onLog}>
+          Log your time
+          <ArrowRight size={15} />
+        </button>
+      </section>
       <section className="panel activity-panel">
         <div className="panel-heading">
           <div>
-            <span className="eyebrow">CONSISTENCY OVER INTENSITY</span>
             <h2>Your learning activity</h2>
           </div>
           <Link href="/sessions" className="text-link">
@@ -227,7 +225,6 @@ export function Dashboard({ onLog }: { onLog: () => void }) {
         <section className="panel">
           <div className="panel-heading">
             <div>
-              <span className="eyebrow">YOUR LAST 7 DAYS</span>
               <h2>Time well spent</h2>
             </div>
             <Clock3 size={18} />
@@ -238,7 +235,6 @@ export function Dashboard({ onLog }: { onLog: () => void }) {
           </p>
         </section>
         <section className="panel practice-card">
-          <span className="tag">LEARN BY BUILDING</span>
           <h2>
             Knowledge becomes real
             <br />

@@ -49,7 +49,7 @@ export default function RoadmapGraph({
         target: t.id,
         type: 'smoothstep',
         style: {
-          stroke: topicStatus(state, id) === 'completed' ? '#fb8c45' : '#62626e',
+          stroke: topicStatus(state, id) === 'completed' ? 'var(--success)' : 'var(--muted)',
           strokeWidth: 2,
         },
       })),
@@ -79,13 +79,13 @@ export default function RoadmapGraph({
         nodesDraggable={false}
         onNodeClick={(_, node) => onSelect(node.id)}
       >
-        <Background gap={22} color="#33333c" />
+        <Background gap={22} color="var(--border)" />
         <Controls showInteractive={false} />
         <MiniMap
           pannable
           zoomable
           nodeColor={(node) =>
-            topicStatus(state, node.id) === 'completed' ? '#fa873e' : '#3a3a44'
+            topicStatus(state, node.id) === 'completed' ? 'var(--success)' : 'var(--muted)'
           }
         />
       </ReactFlow>

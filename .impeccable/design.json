@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T17:27:44.752805+00:00",
+  "title": "Design System: AI Engineer Journey",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Bg",
+        "canonical": "#171820",
+        "tonalRamp": [
+          "#242528",
+          "#3b3c4a",
+          "#56586c",
+          "#6f728b",
+          "#9093a7",
+          "#afb1c0",
+          "#d2d3db",
+          "#f2f2f3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#22232f",
+        "tonalRamp": [
+          "#242428",
+          "#3b3c4a",
+          "#56586c",
+          "#6f718b",
+          "#9092a7",
+          "#b0b1c0",
+          "#d2d2db",
+          "#f2f2f3"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#2b2d3c",
+        "tonalRamp": [
+          "#242528",
+          "#3b3c4a",
+          "#56586c",
+          "#6f728b",
+          "#9093a7",
+          "#afb1c0",
+          "#d1d3db",
+          "#f2f2f3"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#56576b",
+        "tonalRamp": [
+          "#252528",
+          "#3d3e47",
+          "#5a5a68",
+          "#737486",
+          "#9495a3",
+          "#b2b3bd",
+          "#d3d3d9",
+          "#f2f2f3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#b9b9cc",
+        "tonalRamp": [
+          "#242428",
+          "#3b3b4a",
+          "#56566c",
+          "#6f6f8b",
+          "#9191a6",
+          "#b0b0bf",
+          "#d2d2db",
+          "#f2f2f3"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#f4f2fa",
+        "tonalRamp": [
+          "#23202c",
+          "#382e57",
+          "#52437f",
+          "#6a56a4",
+          "#8c7dba",
+          "#aca1ce",
+          "#d0cae3",
+          "#f1f0f4"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#c5b8f4",
+        "tonalRamp": [
+          "#211c30",
+          "#2f2064",
+          "#452f93",
+          "#593dbd",
+          "#7f69ce",
+          "#a393dc",
+          "#cac1eb",
+          "#f0eff6"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Soft",
+        "canonical": "#343047",
+        "tonalRamp": [
+          "#252429",
+          "#3c394b",
+          "#58546e",
+          "#726c8e",
+          "#938ea9",
+          "#b1aec1",
+          "#d3d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "#221934",
+        "tonalRamp": [
+          "#25222b",
+          "#3d3253",
+          "#594979",
+          "#735e9c",
+          "#9383b4",
+          "#b2a6c9",
+          "#d3cce0",
+          "#f2f1f4"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "canonical": "#9ed9bc",
+        "tonalRamp": [
+          "#202c26",
+          "#2e5743",
+          "#437f61",
+          "#57a37e",
+          "#7dba9c",
+          "#a2cdb8",
+          "#cae3d6",
+          "#f0f4f2"
+        ]
+      },
+      "success-bg": {
+        "role": "neutral",
+        "displayName": "Success Bg",
+        "canonical": "#233d33",
+        "tonalRamp": [
+          "#232a27",
+          "#364f45",
+          "#4f7365",
+          "#659582",
+          "#89aea0",
+          "#aac5bb",
+          "#ceded8",
+          "#f1f3f3"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "canonical": "#ffb6be",
+        "tonalRamp": [
+          "#34191c",
+          "#71141e",
+          "#a51d2c",
+          "#d42539",
+          "#e15665",
+          "#ea8691",
+          "#f3bac0",
+          "#f7eeef"
+        ]
+      },
+      "danger-bg": {
+        "role": "neutral",
+        "displayName": "Danger Bg",
+        "canonical": "#4a2934",
+        "tonalRamp": [
+          "#2a2225",
+          "#50353e",
+          "#744d5a",
+          "#966475",
+          "#b08895",
+          "#c6a9b3",
+          "#deced3",
+          "#f4f1f2"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Overlay",
+        "canonical": "#080b14b8",
+        "tonalRamp": [
+          "#21232c",
+          "#2e3856",
+          "#44527e",
+          "#576aa2",
+          "#7e8db9",
+          "#a2adcd",
+          "#cad0e2",
+          "#f0f1f4"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "#ffffff0a",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "heat-1": {
+        "role": "neutral",
+        "displayName": "Heat 1",
+        "canonical": "#514664",
+        "tonalRamp": [
+          "#262429",
+          "#403a4a",
+          "#5e556d",
+          "#796e8c",
+          "#988fa8",
+          "#b5afc0",
+          "#d5d1db",
+          "#f2f1f3"
+        ]
+      },
+      "heat-2": {
+        "role": "neutral",
+        "displayName": "Heat 2",
+        "canonical": "#8f79b5",
+        "tonalRamp": [
+          "#25222a",
+          "#3f3550",
+          "#5c4d74",
+          "#766496",
+          "#9687b0",
+          "#b4a9c6",
+          "#d4cede",
+          "#f2f1f4"
+        ]
+      },
+      "light-bg": {
+        "role": "neutral",
+        "displayName": "Light Bg",
+        "canonical": "#f4f2fa",
+        "tonalRamp": [
+          "#23202c",
+          "#382e57",
+          "#52437f",
+          "#6a56a4",
+          "#8c7dba",
+          "#aca1ce",
+          "#d0cae3",
+          "#f1f0f4"
+        ]
+      },
+      "light-panel": {
+        "role": "neutral",
+        "displayName": "Light Panel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Light Surface",
+        "canonical": "#eae7f2",
+        "tonalRamp": [
+          "#24222a",
+          "#3c3550",
+          "#584d75",
+          "#716397",
+          "#9287b0",
+          "#b1a9c6",
+          "#d2cedf",
+          "#f2f1f4"
+        ]
+      },
+      "light-border": {
+        "role": "neutral",
+        "displayName": "Light Border",
+        "canonical": "#858296",
+        "tonalRamp": [
+          "#252527",
+          "#3f3e46",
+          "#5d5b67",
+          "#787585",
+          "#9795a2",
+          "#b5b3bc",
+          "#d4d4d9",
+          "#f2f2f3"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted",
+        "canonical": "#5e5a70",
+        "tonalRamp": [
+          "#252528",
+          "#3f3d47",
+          "#5c5a68",
+          "#777386",
+          "#9794a3",
+          "#b4b2bd",
+          "#d4d3d9",
+          "#f2f2f3"
+        ]
+      },
+      "light-text": {
+        "role": "neutral",
+        "displayName": "Light Text",
+        "canonical": "#252333",
+        "tonalRamp": [
+          "#242429",
+          "#3c3a4b",
+          "#57546e",
+          "#716d8d",
+          "#928fa9",
+          "#b1aec1",
+          "#d2d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Light Accent",
+        "canonical": "#6549a2",
+        "tonalRamp": [
+          "#24212b",
+          "#3c3154",
+          "#57477b",
+          "#715c9e",
+          "#9281b6",
+          "#b1a5cb",
+          "#d2cbe1",
+          "#f2f1f4"
+        ]
+      },
+      "light-accent-soft": {
+        "role": "primary",
+        "displayName": "Light Accent Soft",
+        "canonical": "#e9e2f5",
+        "tonalRamp": [
+          "#25202d",
+          "#3c2c59",
+          "#584082",
+          "#7252a8",
+          "#937abd",
+          "#b19fd0",
+          "#d3c8e4",
+          "#f2f0f4"
+        ]
+      },
+      "light-on-accent": {
+        "role": "primary",
+        "displayName": "Light On Accent",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "light-success": {
+        "role": "neutral",
+        "displayName": "Light Success",
+        "canonical": "#236345",
+        "tonalRamp": [
+          "#202d27",
+          "#2c5844",
+          "#418163",
+          "#53a780",
+          "#7abd9e",
+          "#a0cfb9",
+          "#c9e4d7",
+          "#f0f4f2"
+        ]
+      },
+      "light-success-bg": {
+        "role": "neutral",
+        "displayName": "Light Success Bg",
+        "canonical": "#e2f2e9",
+        "tonalRamp": [
+          "#212b26",
+          "#315440",
+          "#477b5e",
+          "#5c9e79",
+          "#81b698",
+          "#a5cbb5",
+          "#cbe1d5",
+          "#f1f4f2"
+        ]
+      },
+      "light-danger": {
+        "role": "neutral",
+        "displayName": "Light Danger",
+        "canonical": "#9e263c",
+        "tonalRamp": [
+          "#2e1e21",
+          "#5f2630",
+          "#8a3747",
+          "#b2475b",
+          "#c67181",
+          "#d699a4",
+          "#e8c5cb",
+          "#f5f0f1"
+        ]
+      },
+      "light-danger-bg": {
+        "role": "neutral",
+        "displayName": "Light Danger Bg",
+        "canonical": "#fbe7ec",
+        "tonalRamp": [
+          "#301d21",
+          "#632132",
+          "#913049",
+          "#bb3e5e",
+          "#cd6a83",
+          "#db94a6",
+          "#ebc2cc",
+          "#f5eff1"
+        ]
+      },
+      "light-hover": {
+        "role": "neutral",
+        "displayName": "Light Hover",
+        "canonical": "#25233308",
+        "tonalRamp": [
+          "#242429",
+          "#3c3a4b",
+          "#57546e",
+          "#716d8d",
+          "#928fa9",
+          "#b1aec1",
+          "#d2d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "light-heat-1": {
+        "role": "neutral",
+        "displayName": "Light Heat 1",
+        "canonical": "#d6c6ed",
+        "tonalRamp": [
+          "#251f2d",
+          "#3e2a5a",
+          "#5b3e84",
+          "#754faa",
+          "#9577c0",
+          "#b39ed2",
+          "#d4c7e5",
+          "#f2f0f5"
+        ]
+      },
+      "light-heat-2": {
+        "role": "neutral",
+        "displayName": "Light Heat 2",
+        "canonical": "#a58acb",
+        "tonalRamp": [
+          "#25212b",
+          "#3f3054",
+          "#5c477b",
+          "#775b9f",
+          "#9781b6",
+          "#b4a4cb",
+          "#d4cbe1",
+          "#f2f1f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Headline role from globals.css."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Title role from globals.css."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body role from globals.css."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button role from globals.css."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flat",
+        "value": "none",
+        "purpose": "Panels, primary actions and dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-feedback",
+        "value": "0.16s ease",
+        "purpose": "Button background and border feedback."
+      },
+      {
+        "name": "progress-feedback",
+        "value": "0.2s ease",
+        "purpose": "Progress width and drawer transform."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "640",
+        "value": "640px"
+      },
+      {
+        "name": "768",
+        "value": "768px"
+      },
+      {
+        "name": "960",
+        "value": "960px"
+      },
+      {
+        "name": "1050",
+        "value": "1050px"
+      },
+      {
+        "name": "1250",
+        "value": "1250px"
+      },
+      {
+        "name": "1650",
+        "value": "1650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared primary action.",
+      "html": "<button class=\"ds-button-primary\">Open topic</button>",
+      "css": ".ds-button-primary{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-weight:600;cursor:pointer;background:var(--accent,#c5b8f4);color:var(--on-accent,#221934);transition:background .16s,border-color .16s;}.ds-button-primary:hover{filter:brightness(1.08)}.ds-button-primary:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}.ds-button-primary:active{filter:brightness(1.08)}.ds-button-primary:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Shared secondary action.",
+      "html": "<button class=\"ds-button-secondary\">Open topic</button>",
+      "css": ".ds-button-secondary{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--border,#56576b);border-radius:8px;font-weight:600;cursor:pointer;background:var(--surface,#2b2d3c);color:var(--text,#f4f2fa);transition:background .16s,border-color .16s;}.ds-button-secondary:hover{background:var(--accent-soft,#343047)}.ds-button-secondary:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}.ds-button-secondary:active{background:var(--accent-soft,#343047)}.ds-button-secondary:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Shared ghost action.",
+      "html": "<button class=\"ds-button-ghost\">Open topic</button>",
+      "css": ".ds-button-ghost{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:8px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted,#b9b9cc);transition:background .16s,border-color .16s;}.ds-button-ghost:hover{background:var(--hover,#ffffff0a);color:var(--text,#f4f2fa)}.ds-button-ghost:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}.ds-button-ghost:active{background:var(--hover,#ffffff0a);color:var(--text,#f4f2fa)}.ds-button-ghost:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none}}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Shared danger action.",
+      "html": "<button class=\"ds-button-danger\">Open topic</button>",
+      "css": ".ds-button-danger{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--danger,#ffb6be);border-radius:8px;font-weight:600;cursor:pointer;background:var(--danger-bg,#4a2934);color:var(--danger,#ffb6be);transition:background .16s,border-color .16s;}.ds-button-danger:hover{background:var(--danger-bg,#4a2934)}.ds-button-danger:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}.ds-button-danger:active{background:var(--danger-bg,#4a2934)}.ds-button-danger:disabled{opacity:.5;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button-danger{transition:none}}"
+    },
+    {
+      "name": "Labeled Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Labeled Field from the shared CSS system.",
+      "html": "<label class=\"ds-field\">Study summary<input placeholder=\"What did you practice?\"></label>",
+      "css": ".ds-field{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;}.ds-field{display:flex;flex-direction:column;gap:7px;color:var(--text,#f4f2fa)}.ds-field input{min-height:44px;padding:9px 11px;border:1px solid var(--border,#56576b);border-radius:7px;background:var(--panel,#22232f);color:inherit;font:inherit}.ds-field input:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}"
+    },
+    {
+      "name": "Active Navigation",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Active Navigation from the shared CSS system.",
+      "html": "<a class=\"ds-nav\" href=\"#roadmap\" aria-current=\"page\">Roadmap</a>",
+      "css": ".ds-nav{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;}.ds-nav{display:flex;align-items:center;min-height:44px;padding:10px 13px;border:1px solid transparent;border-radius:7px;background:var(--accent-soft,#343047);color:var(--accent,#c5b8f4);text-decoration:none}.ds-nav:hover,.ds-nav:active{background:var(--accent-soft,#343047)}.ds-nav:focus-visible{outline:2px solid var(--accent,#c5b8f4);outline-offset:4px}"
+    },
+    {
+      "name": "Progress Status",
+      "kind": "chip",
+      "refersTo": "status-in-progress",
+      "description": "Progress Status from the shared CSS system.",
+      "html": "<span class=\"ds-status\"><span></span>In Progress</span>",
+      "css": ".ds-status{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;}.ds-status{display:inline-flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid var(--accent,#c5b8f4);border-radius:5px;background:var(--accent-soft,#343047);color:var(--accent,#c5b8f4);font-size:12px}.ds-status>span{width:4px;height:4px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Learning Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Learning Panel from the shared CSS system.",
+      "html": "<section class=\"ds-panel\"><h2>Stage 1</h2><p>Python &amp; Engineering Fundamentals</p></section>",
+      "css": ".ds-panel{font-family:Geist,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box;}.ds-panel{padding:23px;border:1px solid var(--border,#56576b);border-radius:14px;background:var(--panel,#22232f);color:var(--text,#f4f2fa);box-shadow:none}.ds-panel h2{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 12px}.ds-panel p{font-size:15px;line-height:1.65;margin:0;color:var(--muted,#b9b9cc)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Learning Workspace",
+    "overview": "A familiar workspace uses slate surfaces, lavender actions and numbered stages to organize the next learning task. The light theme keeps the same structure with pale cool surfaces and deep purple actions.\n\nThe user selected the category-standard preview and asked to keep its direction. The implementation is code-led, with Lucide icons and CSS surfaces; no shipping raster imagery is used.",
+    "keyCharacteristics": [
+      "Tonal surfaces with visible borders.",
+      "Next topic and stage index before supporting analytics.",
+      "Dark by default, with an explicit light-theme toggle."
+    ],
+    "rules": [],
+    "dos": [
+      "Do use the shared semantic colors in both themes.",
+      "Do preserve the 44px minimum height of shared buttons and single-line fields.",
+      "Do use the 2px accent focus outline with 4px offset for interactive controls.",
+      "Do keep learning completion and activity tied to explicit learner data."
+    ],
+    "donts": [
+      "Don't hard-code dark-theme colors into new components.",
+      "Don't turn planned AI features into simulated responses.",
+      "Don't add decorative imagery or long motion sequences to the learning workspace."
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import { createInitialState, settingsSchema, type LearnerState } from '@/lib/sch
 import { parseBackup, STORAGE_KEY } from '@/lib/storage';
 import { Button } from './ui/button';
 import { Modal } from './ui/dialog';
+import { ThemeToggle } from './theme-toggle';
 
 export function downloadText(raw: string, filename: string) {
   const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
@@ -70,6 +71,15 @@ export function SettingsView() {
   }
   return (
     <div className="settings-grid">
+      <section className="panel appearance-panel">
+        <div>
+          <h2>Appearance</h2>
+          <p className="muted">
+            Dark by default. Choose the theme that feels comfortable for studying.
+          </p>
+        </div>
+        <ThemeToggle />
+      </section>
       <section className="panel settings-panel">
         <div className="panel-heading">
           <h2>Learning preferences</h2>
