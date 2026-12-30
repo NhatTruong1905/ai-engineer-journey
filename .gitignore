@@ -1,8 +1,11 @@
 node_modules/
+.agents/skills/**/__pycache__/
+.agents/skills/**/*.pyc
 .next/
 out/
 coverage/
 playwright-report/
+.playwright-mcp/
 test-results/
 *.tsbuildinfo
 next-env.d.ts
