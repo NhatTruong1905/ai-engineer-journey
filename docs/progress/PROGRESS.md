@@ -36,11 +36,21 @@ Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEE
 - Chia tài liệu theo `planning/`, `architecture/`, `guides/`, `learning/`, `progress/`, `contributing/` và `references/`, có [mục lục chung](../README.md).
 - README gốc giữ phần giới thiệu và chạy nhanh; hướng dẫn local, quản lý dữ liệu và quality checks đã chuyển vào tài liệu chuyên đề. CONTRIBUTING gốc liên kết đến quy trình đầy đủ trong `docs/contributing/`.
 - Đã cập nhật hướng dẫn agent, đường dẫn curriculum trong unit test và cấu hình formatter theo vị trí mới.
-- Yêu cầu làm lại giao diện vẫn đang chờ lựa chọn chia sẻ dữ liệu sử dụng của skill Impeccable; bước tổ chức tài liệu không thay đổi UI hoặc dữ liệu học.
+- Tại thời điểm tổ chức tài liệu, việc làm lại giao diện còn chờ telemetry. Người dùng đã đồng ý chia sẻ ở đợt UI bên dưới.
 
 ## Bắt đầu học sau MVP
 
 Đọc [STAGE_1_START.md](../learning/STAGE_1_START.md) hoặc mở `/guide`. Bài đầu tiên là CLI Python quản lý topic bằng collections/functions/modules/exceptions. Người dùng tự chọn In Progress/Completed và ghi thời gian thực học; việc agent xây MVP không tạo learning progress, notes hoặc study sessions cho người dùng.
+
+## Đợt UI sau MVP — slate/lavender và sáng/tối
+
+- Người dùng đã chọn mẫu dashboard quen thuộc và xác nhận bám đúng mẫu. Dùng hai skill local; quyết định tại [direction contract](../architecture/UI_DESIGN_BRIEF.md), tokens tại [DESIGN.md](../architecture/DESIGN.md).
+- Thay palette cam/đen bằng slate/lavender, theme tối mặc định kể cả khi hệ điều hành đang sáng. Có nút chuyển tại topbar, Settings và guide; nhớ theme, đồng bộ các tab, báo rõ nếu browser chặn lưu.
+- Nâng body lên 16px; tăng nhãn, form và nội dung topic; đồng bộ màu status, focus, dialog, chart và graph. Dashboard có next topic bên trái và tiêu chí thực hành thật; mobile ưu tiên topic trước thống kê.
+- Giữ nguyên learner state, curriculum và schema backup v1. E2E xác minh đổi theme không sửa dữ liệu học. Chưa đọc/xuất backup từ profile cá nhân; trước migration backend vẫn cần người dùng export dữ liệu ở đúng origin đang học. Không có ảnh baseline trước chỉnh sửa; ảnh kiểm tra hiện tại ở `.impeccable/review/` và `test-results/` (ignored).
+- Kiểm tra local: lint, typecheck, production build pass; 19/19 unit tests và 36/36 E2E pass trên Chromium desktop/Pixel 7 emulation. E2E mới kiểm tra default dark khi OS sáng, nhớ theme sau reload/navigation, đồng bộ theme giữa tab, storage unavailable, light theme qua các route/form, axe và reflow ở 375/768/1024/1440px.
+- Lượt E2E đầu phát hiện khối code guide cuộn ngang không nhận focus; đã thêm vùng có nhãn và `tabIndex`, chạy lại toàn bộ đạt 36/36. `first-viewport` xác minh topic và nút học nằm trong màn hình đầu ở 1440×900 và 390×844; detector không có findings. Review hình ảnh yêu cầu bỏ hai nhãn trang trí; đã sửa, build và chạy lại 36/36 E2E pass, chụp lại dark/light desktop/mobile. Verdict Pass: **ship** cho các sửa đổi được review, không còn finding trong phạm vi này. Format check cuối pass.
+- Chưa kiểm chứng Safari/Firefox, screen reader hoặc thiết bị vật lý. Chưa triển khai Supabase/Auth/RLS, backend hay deploy.
 
 ## Giai đoạn sau
 

@@ -29,7 +29,7 @@ A personal learning workspace covering Python, engineering fundamentals, ML/DL, 
 
 ## Brand Commitments
 
-Keep the AI Engineer Journey name. The original dark/orange appearance may be replaced under the user's explicit redesign request. The user asks for a comfortable, attractive interface that makes learning easier; the selected appearance will be recorded in DESIGN.md after visual review.
+Keep the AI Engineer Journey name. The user selected the familiar dashboard preview with slate/lavender colors and asked to follow that preview. Dark is the default regardless of operating-system preference; provide an explicit light/dark toggle and remember the choice in this browser. UI work precedes backend work. See [the built design system](../architecture/DESIGN.md) and [direction contract](../architecture/UI_DESIGN_BRIEF.md).
 
 ## Evidence on Hand
 

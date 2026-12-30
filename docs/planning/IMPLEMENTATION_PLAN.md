@@ -9,7 +9,7 @@ Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEE
 - 32 tuần là ước lượng cho người biết lập trình cơ bản, 2–3 giờ/ngày. Stage 1 (1–4), Stage 2 (5–10), Stage 3 (11–14), Stage 4A/4B (15–22), Stage 5 (23–28), Stage 6 (29–32). Hai nhánh Stage 4 theo dõi riêng.
 - P0: dashboard, graph có dependencies/zoom/pan, topic detail, tiến độ, tài liệu, ghi chú, project/milestones. P1 thuộc MVP: study sessions, heatmap, streak. Search/filter, backup/restore và settings hỗ trợ toàn bộ workflow.
 - P2 và milestone 5–6: FastAPI, Supabase/auth/RLS, migration, AI Mentor/Quiz/Interview, RAG/Agents, GitHub sync và production deployment. Không gọi API trả phí trong MVP.
-- UI tiếng Anh, giải thích/hướng dẫn học tiếng Việt. Dark charcoal/cam, responsive, truy cập được bằng bàn phím, có empty/error states thực tế.
+- UI tiếng Anh, giải thích/hướng dẫn học tiếng Việt. Palette MVP charcoal/cam đã được thay bằng slate/lavender ở đợt UI mới, có sáng/tối và mặc định tối; responsive, truy cập được bằng bàn phím, có empty/error states thực tế.
 
 ## M1 — Nền tảng và dữ liệu
 
@@ -51,4 +51,4 @@ App Router shell → client workspace/views → domain helpers + Zod schema → 
 
 Theo yêu cầu tiếp theo, ưu tiên cải thiện giao diện học và tích hợp Supabase để lưu study sessions. Chi tiết thứ tự công việc, phạm vi đồng bộ, schema dự kiến, migration và tiêu chí nghiệm thu nằm trong [UI_SUPABASE_PLAN.md](UI_SUPABASE_PLAN.md). Phương án đề xuất cho đợt đầu là Next.js kết nối Supabase SDK với Auth/RLS; FastAPI vẫn giữ vai trò bài thực hành và backend mở rộng ở giai đoạn học sau.
 
-Đây là kế hoạch bổ sung; giao diện mới và kết nối database chưa được triển khai.
+Đợt UI slate/lavender đã được triển khai theo mẫu người dùng chọn, có sáng/tối mặc định tối, dashboard ưu tiên bài học và 36 E2E pass. Kết nối database vẫn chưa triển khai; xem [tiến độ](../progress/PROGRESS.md) để phân biệt kết quả UI với các hạng mục Supabase còn lại.

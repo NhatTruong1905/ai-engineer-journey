@@ -35,6 +35,14 @@ Không có ảnh roadmap tham khảo trong repository hiện tại, nên giao di
 
 M5: FastAPI, PostgreSQL/Supabase Auth và RLS, người học có identity, thiết kế migration từ JSON/localStorage, kiểm thử authorization và backup. M6: server-side provider API, structured outputs, token/cost tracking; ingestion/chunking/pgvector, eval suite và citations; LangGraph/tool permissions/human approval; quiz/interview/GitHub sync sau khi có quyền rõ ràng. Secrets chỉ ở server. Chưa kết nối dịch vụ trả phí, chưa deploy và không có giả lập AI.
 
+## ADR 005 — Theme UI độc lập với dữ liệu học
+
+Đợt UI sau MVP thay palette cam bằng slate/lavender theo mẫu dashboard người dùng chọn; [DESIGN.md](DESIGN.md) là nguồn tokens và [UI_DESIGN_BRIEF.md](UI_DESIGN_BRIEF.md) ghi quyết định. Mô tả cam ở ADR 002 là baseline MVP, được thay thế bởi quyết định này. Frontend làm trước, Supabase chưa kết nối.
+
+Theme lưu riêng ở `ai-engineer-journey:theme` (`dark`/`light`), không đổi `LearnerState`, storage key hay backup schema v1. HTML mặc định `data-theme="dark"`; inline script trong head chỉ áp dụng giá trị `light` hợp lệ trước paint, đồng bộ class dark cho Tailwind. Đã đọc hướng dẫn `preventing-flash-before-hydration.md` của Next.js đang cài. `useSyncExternalStore` đồng bộ nút và các tab; storage lỗi vẫn cho đổi giao diện trong memory và báo rõ. Import/reset dữ liệu học không đổi theme.
+
+Mọi màu UI, chart và graph dùng semantic CSS variables. Desktop giữ hàng thống kê trên cùng theo mẫu; mobile đưa bài học tiếp theo trước thống kê để nút học nằm trong màn hình đầu. Status vẫn có nhãn, màu thành công/lỗi tách khỏi màu hành động.
+
 ## Tham khảo kỹ thuật đã tra cứu
 
 - [Next.js installation](https://nextjs.org/docs/app/getting-started/installation)

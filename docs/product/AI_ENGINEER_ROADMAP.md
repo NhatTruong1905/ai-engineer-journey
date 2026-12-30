@@ -100,7 +100,7 @@ Project: deploy ứng dụng AI có monitoring, eval suite, tài liệu vận h�
 
 ## 3. Website product requirements
 
-Tên: AI Engineer Journey. Dark mode đen/xám, accent cam gradient theo ảnh roadmap tham khảo. Responsive desktop/mobile, keyboard accessible, contrast dễ đọc. Sidebar: Dashboard, Roadmap, Resources, Projects, Notes, AI Mentor, Settings. Các chức năng chưa triển khai phải ghi rõ, không dùng nút giả.
+Tên: AI Engineer Journey. Theo yêu cầu UI mới, dùng palette slate/tím lavender thay cam/đen; mặc định tối, có nút đổi sáng/tối và nhớ lựa chọn trên trình duyệt. Bố cục quen thuộc theo mẫu người dùng đã chọn, chi tiết tại [DESIGN.md](../architecture/DESIGN.md). Responsive desktop/mobile, keyboard accessible, contrast dễ đọc. Sidebar: Dashboard, Roadmap, Resources, Projects, Notes, AI Mentor, Settings. Các chức năng chưa triển khai phải ghi rõ, không dùng nút giả.
 
   ------------------------------------------------------------------------------------------------------------------
   Feature                 Yêu cầu                                                            Priority
