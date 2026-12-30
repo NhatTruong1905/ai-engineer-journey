@@ -1,0 +1,45 @@
+# Kiến trúc và quyết định kỹ thuật
+
+Nguồn yêu cầu: [AI_ENGINEER_ROADMAP.md](../AI_ENGINEER_ROADMAP.md). MVP thực hiện milestone 1–4; không tự xác nhận kiến thức của người học.
+
+## ADR 001 — Local-first, không cần tài khoản
+
+Next.js App Router + React + TypeScript strict. Các route workspace dùng cùng client provider. Curriculum tách khỏi learner state; `src/lib/curriculum.ts` chứa 40 topic, 7 nhóm hiển thị (6 stage, Stage 4 chia hai nhánh) và source links. `schema.ts` định nghĩa schema Zod, seed resources/project templates và trạng thái mặc định. `domain.ts` tính tiến độ, next topic, activity/streak; không phụ thuộc React.
+
+`JourneyProvider` hydrate localStorage sau mount để tránh hydration mismatch và không ghi defaults đè dữ liệu hiện có. Mỗi mutation validate schema trước khi lưu. Ghi lỗi quota giữ thay đổi trong bộ nhớ và thông báo export; dữ liệu đọc lỗi bị chặn ghi cho đến khi import/reset có xác nhận. Khi tab khác sửa dữ liệu, tab hiện tại ngừng ghi để tránh ghi đè im lặng. Không giải quyết merge nhiều thiết bị trong MVP.
+
+Nếu browser chặn đọc storage, ứng dụng cho dùng memory với cảnh báo. `beforeunload` bảo vệ thay đổi chưa lưu khi quota/permission gây lỗi ghi. Provider cập nhật đồng hồ mỗi phút để dashboard, heatmap và streak đổi ngày khi workspace đang mở.
+
+localStorage key `ai-engineer-journey:v1`. Schema version có ở root và settings; MVP chỉ nhận version 1, từ chối version lạ thay vì đoán migration. Export chứa toàn bộ learner state; import giới hạn 10 MB, validate fields/IDs/references/URLs/timestamps và xác nhận thay thế. Text hiển thị bằng React text nodes, không render HTML từ ghi chú. Chỉ cho phép URL HTTP(S).
+
+Đánh đổi: dữ liệu không đồng bộ giữa browser/device, có giới hạn dung lượng và không được ứng dụng mã hóa. Backup JSON cần do người dùng quản lý. Không lưu secret trong state.
+
+## ADR 002 — UI và visualization
+
+Tailwind v4 và CSS tokens cho palette charcoal/cam, layout, focus và responsive. shadcn/ui được khởi tạo bằng CLI, sau đó Button được điều chỉnh theo Radix Slot/CVA pattern để hỗ trợ Link và style riêng; dialog dùng Radix primitives với focus trap/Escape/restore focus. `components.json` chọn `radix-nova` cho các component bổ sung. Dùng font hệ thống để build không phụ thuộc tải Google Fonts.
+
+React Flow biểu diễn 40 topic và prerequisite edges, zoom/pan/minimap. React Flow 13 dùng CSS `color-scheme`; kích hoạt topic bằng chuột hoặc Enter/Space ở node. List view mặc định có cùng dữ liệu, tiện cho mobile và bàn phím. Recharts hiển thị minutes 7 ngày, kèm mô tả đọc được bởi screen reader. Graph/chart tải phía client; không tạo dữ liệu minh họa.
+
+Không có ảnh roadmap tham khảo trong repository hiện tại, nên giao diện áp dụng màu đen/xám và cam gradient theo mô tả văn bản. Không suy đoán bố cục ảnh bị thiếu.
+
+## ADR 003 — Quy tắc tiến độ
+
+- Topic chỉ thay đổi trạng thái khi người dùng chọn. Note, session, milestone và project status không thay đổi topic progress.
+- Completed / 40 là overall progress; In Progress không cộng completed. Stage chỉ hoàn thành khi mọi topic thuộc stage hoàn thành, Stage 4 cần cả 4A và 4B. Dashboard hiển thị 4A/4B riêng.
+- Next topic ưu tiên topic In Progress theo thứ tự curriculum, sau đó topic chưa completed đầu tiên. Prerequisites không khóa bài.
+- Session lưu UTC ISO timestamp, nhập bằng giờ local của thiết bị có nhãn timezone rõ ràng. Dashboard/heatmap/streak nhóm theo IANA timezone trong settings. Đổi timezone sẽ nhóm lại lịch sử.
+- Streak đếm các ngày học liên tiếp đến hôm nay; nếu hôm nay chưa học, vẫn giữ chuỗi kết thúc hôm qua. Không tạo session ở tương lai. Calendar arithmetic dùng date keys UTC để không bị lệch khi DST thay đổi.
+- Heatmap hiển thị cửa sổ trượt 364 ngày (52 cột, mỗi cột 7 ngày từ ngày bắt đầu cửa sổ); không tuyên bố các hàng cố định theo thứ trong tuần.
+
+## ADR 004 — Backend và AI ở giai đoạn sau
+
+M5: FastAPI, PostgreSQL/Supabase Auth và RLS, người học có identity, thiết kế migration từ JSON/localStorage, kiểm thử authorization và backup. M6: server-side provider API, structured outputs, token/cost tracking; ingestion/chunking/pgvector, eval suite và citations; LangGraph/tool permissions/human approval; quiz/interview/GitHub sync sau khi có quyền rõ ràng. Secrets chỉ ở server. Chưa kết nối dịch vụ trả phí, chưa deploy và không có giả lập AI.
+
+## Tham khảo kỹ thuật đã tra cứu
+
+- [Next.js installation](https://nextjs.org/docs/app/getting-started/installation)
+- [Tailwind + Next.js](https://tailwindcss.com/docs/installation/framework-guides/nextjs)
+- [shadcn/ui + Next.js](https://ui.shadcn.com/docs/installation/next)
+- [React Flow](https://reactflow.dev/learn)
+
+Các version cụ thể nằm trong `package-lock.json`. Unit tests kiểm tra logic, Playwright kiểm tra production server desktop/mobile; axe hỗ trợ phát hiện lỗi accessibility, không thay thế toàn bộ kiểm thử thủ công/screen reader.
