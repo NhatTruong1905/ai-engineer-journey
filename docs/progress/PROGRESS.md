@@ -44,6 +44,8 @@ Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEE
 
 ## Giai đoạn sau
 
+Đã lập [bảng kế hoạch cải thiện giao diện và tích hợp Supabase](../planning/UI_SUPABASE_PLAN.md). Phạm vi database ban đầu là study sessions, gồm Auth/RLS, migration localStorage và kiểm thử lưu dữ liệu thật. Đây là công việc dự kiến, chưa phải tính năng đã triển khai.
+
 - M5: FastAPI, PostgreSQL/Supabase Auth/RLS, migration dữ liệu và kiểm thử authorization khi người dùng sẵn sàng.
 - M6: AI Mentor/Quiz/Interview, RAG/Agents, evals, GitHub integration, observability và production deployment theo tiến trình học.
 

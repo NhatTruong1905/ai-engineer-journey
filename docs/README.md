@@ -9,6 +9,7 @@ Nguồn yêu cầu chính thức là **[product/AI_ENGINEER_ROADMAP.md](product/
 - Muốn bắt đầu học: [Stage 1](learning/STAGE_1_START.md).
 - Muốn giữ hoặc chuyển dữ liệu: [localStorage và backup](guides/DATA_MANAGEMENT.md).
 - Tiếp tục phát triển: [kế hoạch](planning/IMPLEMENTATION_PLAN.md), [kiến trúc](architecture/ARCHITECTURE.md) và [tiến độ](progress/PROGRESS.md).
+- Đợt tiếp theo: [bảng kế hoạch giao diện và Supabase](planning/UI_SUPABASE_PLAN.md).
 
 ## Cấu trúc tài liệu
 
@@ -20,7 +21,8 @@ docs/
 │   ├── PRODUCT.md
 │   └── MVP_FEATURES.md
 ├── planning/
-│   └── IMPLEMENTATION_PLAN.md
+│   ├── IMPLEMENTATION_PLAN.md
+│   └── UI_SUPABASE_PLAN.md
 ├── architecture/
 │   └── ARCHITECTURE.md
 ├── guides/
@@ -40,20 +42,21 @@ docs/
 
 ## Mục lục theo chủ đề
 
-| Thư mục         | Tài liệu                                                 | Mục đích                                                            |
-| --------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
-| `product/`      | [AI Engineer Roadmap](product/AI_ENGINEER_ROADMAP.md)    | Đặc tả chính thức, chức năng, tech stack và toàn bộ lộ trình học    |
-| `product/`      | [Product context](product/PRODUCT.md)                    | Người dùng, bối cảnh học, ràng buộc và yêu cầu thiết kế đã xác nhận |
-| `product/`      | [Phạm vi MVP](product/MVP_FEATURES.md)                   | Chức năng đang hoạt động và những phần dành cho giai đoạn sau       |
-| `planning/`     | [Kế hoạch triển khai](planning/IMPLEMENTATION_PLAN.md)   | Phân tích và phân chia công việc theo milestone                     |
-| `architecture/` | [Kiến trúc và ADR](architecture/ARCHITECTURE.md)         | Giải thích các quyết định kỹ thuật                                  |
-| `guides/`       | [Chạy local](guides/LOCAL_DEVELOPMENT.md)                | Yêu cầu môi trường, dev server và production local                  |
-| `guides/`       | [Quản lý dữ liệu](guides/DATA_MANAGEMENT.md)             | Study sessions, localStorage, timezone, export/import và recovery   |
-| `learning/`     | [Bắt đầu Stage 1](learning/STAGE_1_START.md)             | Bài tập, tiêu chí tự kiểm tra và kế hoạch bốn tuần                  |
-| `progress/`     | [Tiến độ và kiểm thử](progress/PROGRESS.md)              | Trạng thái thực hiện, bằng chứng kiểm tra và giới hạn               |
-| `contributing/` | [Quy trình đóng góp](contributing/CONTRIBUTING.md)       | Chọn nhánh, commit theo nghiệp vụ và push                           |
-| `contributing/` | [Kiểm tra chất lượng](contributing/QUALITY_CHECKS.md)    | Lệnh format, lint, typecheck, unit test, build và E2E               |
-| `references/`   | [Xác minh tài liệu](references/RESOURCE_VERIFICATION.md) | Kết quả kiểm tra nguồn tài liệu bên ngoài                           |
+| Thư mục         | Tài liệu                                                 | Mục đích                                                                |
+| --------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `product/`      | [AI Engineer Roadmap](product/AI_ENGINEER_ROADMAP.md)    | Đặc tả chính thức, chức năng, tech stack và toàn bộ lộ trình học        |
+| `product/`      | [Product context](product/PRODUCT.md)                    | Người dùng, bối cảnh học, ràng buộc và yêu cầu thiết kế đã xác nhận     |
+| `product/`      | [Phạm vi MVP](product/MVP_FEATURES.md)                   | Chức năng đang hoạt động và những phần dành cho giai đoạn sau           |
+| `planning/`     | [Kế hoạch triển khai](planning/IMPLEMENTATION_PLAN.md)   | Phân tích và phân chia công việc theo milestone                         |
+| `planning/`     | [Giao diện và Supabase](planning/UI_SUPABASE_PLAN.md)    | Bảng công việc, phạm vi đồng bộ study sessions, migration và nghiệm thu |
+| `architecture/` | [Kiến trúc và ADR](architecture/ARCHITECTURE.md)         | Giải thích các quyết định kỹ thuật                                      |
+| `guides/`       | [Chạy local](guides/LOCAL_DEVELOPMENT.md)                | Yêu cầu môi trường, dev server và production local                      |
+| `guides/`       | [Quản lý dữ liệu](guides/DATA_MANAGEMENT.md)             | Study sessions, localStorage, timezone, export/import và recovery       |
+| `learning/`     | [Bắt đầu Stage 1](learning/STAGE_1_START.md)             | Bài tập, tiêu chí tự kiểm tra và kế hoạch bốn tuần                      |
+| `progress/`     | [Tiến độ và kiểm thử](progress/PROGRESS.md)              | Trạng thái thực hiện, bằng chứng kiểm tra và giới hạn                   |
+| `contributing/` | [Quy trình đóng góp](contributing/CONTRIBUTING.md)       | Chọn nhánh, commit theo nghiệp vụ và push                               |
+| `contributing/` | [Kiểm tra chất lượng](contributing/QUALITY_CHECKS.md)    | Lệnh format, lint, typecheck, unit test, build và E2E                   |
+| `references/`   | [Xác minh tài liệu](references/RESOURCE_VERIFICATION.md) | Kết quả kiểm tra nguồn tài liệu bên ngoài                               |
 
 ## Quy ước tổ chức
 

@@ -21,7 +21,7 @@ A personal learning workspace covering Python, engineering fundamentals, ML/DL, 
 ## Capabilities and Constraints
 
 - The working MVP has dashboard metrics, 40 topic statuses, list/graph roadmap, resources, notes, projects/milestones, study sessions, heatmap, streak and preferences.
-- Learner state is stored in localStorage with validated JSON backups. Supabase has been discussed but is not connected; this request concerns design.
+- Learner state is currently stored in localStorage with validated JSON backups. The requested next phase combines a UI redesign and Supabase integration, initially for study sessions; Supabase is not connected yet. See the [UI and Supabase plan](../planning/UI_SUPABASE_PLAN.md).
 - Preserve the functioning CRUD, storage key/schema and existing learner data.
 - Never invent sessions, completed topics, projects or AI responses. Learning completion requires an explicit learner action.
 - Future AI/backend capabilities are labeled as planned.
