@@ -1,10 +1,12 @@
 node_modules
+.agents/skills
 .next
 package-lock.json
-AI_ENGINEER_ROADMAP.md
+docs/product/AI_ENGINEER_ROADMAP.md
 AGENTS.md
-CONTRIBUTING.md
+docs/contributing/CONTRIBUTING.md
 test-results
 playwright-report
+.playwright-mcp
 coverage
 next-env.d.ts

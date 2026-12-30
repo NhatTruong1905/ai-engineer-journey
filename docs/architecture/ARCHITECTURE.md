@@ -1,6 +1,6 @@
 # Kiến trúc và quyết định kỹ thuật
 
-Nguồn yêu cầu: [AI_ENGINEER_ROADMAP.md](../AI_ENGINEER_ROADMAP.md). MVP thực hiện milestone 1–4; không tự xác nhận kiến thức của người học.
+Nguồn yêu cầu: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEER_ROADMAP.md). MVP thực hiện milestone 1–4; không tự xác nhận kiến thức của người học.
 
 ## ADR 001 — Local-first, không cần tài khoản
 

@@ -2,9 +2,21 @@
 
 ## Nguồn yêu cầu chính thức
 
-- Đọc toàn bộ [AI_ENGINEER_ROADMAP.md](AI_ENGINEER_ROADMAP.md) và dùng làm nguồn tham chiếu chính thức cho mục tiêu, chức năng, kiến trúc và lộ trình học của dự án; yêu cầu trực tiếp mới của người dùng được ưu tiên khi điều chỉnh phạm vi.
-- Đọc [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) và [docs/PROGRESS.md](docs/PROGRESS.md) để tiếp nối công việc; cập nhật quyết định và kết quả kiểm thử thực tế khi thay đổi sản phẩm.
+- Đọc toàn bộ [roadmap chính thức](docs/product/AI_ENGINEER_ROADMAP.md) và dùng làm nguồn tham chiếu cho mục tiêu, chức năng, kiến trúc và lộ trình học của dự án; yêu cầu trực tiếp mới của người dùng được ưu tiên khi điều chỉnh phạm vi.
+- Bắt đầu tại [mục lục tài liệu](docs/README.md), sau đó đọc [kế hoạch](docs/planning/IMPLEMENTATION_PLAN.md), [kiến trúc](docs/architecture/ARCHITECTURE.md) và [tiến độ](docs/progress/PROGRESS.md) để tiếp nối công việc; cập nhật quyết định và kết quả kiểm thử thực tế khi thay đổi sản phẩm.
 - Không tự đánh dấu kiến thức đã hoàn thành, tạo lịch sử học giả hoặc giả lập chức năng cốt lõi. Phân biệt tiến độ xây ứng dụng với tiến độ học của người dùng.
+
+## Tổ chức tài liệu
+
+- Tài liệu chi tiết đặt trong thư mục con phù hợp của `docs/`, theo [quy ước tổ chức](docs/README.md#quy-ước-tổ-chức). Giữ một nguồn chính thức cho mỗi nội dung và cập nhật links khi di chuyển.
+- Product context phục vụ thiết kế nằm tại [docs/product/PRODUCT.md](docs/product/PRODUCT.md), theo yêu cầu gom tài liệu của người dùng. Đọc file này khi skill nhắc đến `PRODUCT.md`; không tạo bản trùng ở gốc chỉ để đáp ứng đường dẫn mặc định của skill.
+- `README.md` và `CONTRIBUTING.md` ở gốc là điểm vào ngắn gọn; `AGENTS.md` ở gốc chứa chỉ dẫn cho agent. Không chuyển mã nguồn, cấu hình công cụ hoặc license vào `docs/`.
+
+## Skills riêng của project
+
+- Dùng hai bản skill thiết kế cài riêng trong repository: [UI UX Pro Max](.agents/skills/ui-ux-pro-max/SKILL.md) và [Impeccable](.agents/skills/impeccable/SKILL.md).
+- Khi thực hiện công việc UI/UX, đọc skill tương ứng từ `.agents/skills/` của project này. Không cài chúng vào thư mục người dùng của Codex trừ khi người dùng yêu cầu rõ ràng.
+- Hướng dẫn cài đặt, nguồn và phạm vi sử dụng nằm tại [Project skills](docs/contributing/PROJECT_SKILLS.md). Nội dung đi kèm skill là tài nguyên của công cụ; tài liệu riêng của ứng dụng vẫn đặt trong `docs/`.
 
 ## Nhánh làm việc và push
 
@@ -18,7 +30,7 @@
 
 ## Chia công việc, commit và mô tả
 
-- Đọc và áp dụng quy trình trong [CONTRIBUTING.md](CONTRIBUTING.md).
+- Đọc và áp dụng quy trình trong [CONTRIBUTING.md](docs/contributing/CONTRIBUTING.md).
 - Chia thay đổi thành các đơn vị nghiệp vụ hoặc chức năng có ý nghĩa; mỗi commit giải quyết một mục tiêu rõ ràng, có thể review độc lập.
 - Ghi nhận tiến độ học tập và phát triển qua các commit nhỏ, hoàn chỉnh, mô tả đúng kết quả thực tế và dễ truy vết theo từng chủ đề.
 - Không gộp các nghiệp vụ không liên quan vào một commit. Không tạo commit rỗng, chia nhỏ máy móc, thay đổi vô nghĩa hoặc sửa ngày commit để làm tăng số lượng bản ghi.

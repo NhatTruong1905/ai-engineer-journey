@@ -1,0 +1,11 @@
+# Dữ liệu và backup
+
+State lưu tại localStorage key `ai-engineer-journey:v1`. Lần đầu mọi topic/project là Not Started, milestones chưa chọn, notes và sessions trống. Resources và project descriptions là nội dung curriculum, không phải bằng chứng đã học. Ghi note/session hay chọn milestone không tự hoàn thành topic.
+
+Dữ liệu thuộc **origin của trình duyệt**: khác browser, profile, hostname (`localhost` so với `127.0.0.1`) hoặc port sẽ có workspace riêng. Không có đăng nhập hoặc đồng bộ. localStorage có giới hạn dung lượng và có thể mất khi xóa dữ liệu trình duyệt; ứng dụng không mã hóa dữ liệu này.
+
+Vào Settings → Export backup để giữ bản JSON. Trên thiết bị khác, Import backup, xem tóm tắt và xác nhận Replace workspace. Import thay thế toàn bộ state, không merge; chỉ nhận schema version 1, tối đa 10 MB. Unknown version, unsafe URL, unknown references, duplicate IDs, timestamp lỗi hoặc future session bị từ chối trước khi thay dữ liệu.
+
+Nếu dữ liệu lưu bị hỏng, ứng dụng giữ nguyên giá trị gốc và chặn ghi; vào Settings để Export stored data rồi import bản hợp lệ hoặc reset có xác nhận. Nếu hết quota, thay đổi vẫn ở memory với thông báo, hãy export trước khi rời trang. Khi tab khác thay đổi dữ liệu, reload hoặc backup/restore trước khi tiếp tục. Không ghi API key hay thông tin nhạy cảm vào notes hoặc backup.
+
+Session time nhập theo timezone của thiết bị (được ghi trong form), lưu UTC, rồi nhóm theo timezone workspace (mặc định Asia/Ho_Chi_Minh). Streak vẫn giữ khi chuỗi kết thúc hôm qua và hôm nay chưa học; không chấp nhận session tương lai. Heatmap là 52 cột trượt, mỗi cột 7 ngày từ đầu cửa sổ, không phải hàng cố định theo thứ.

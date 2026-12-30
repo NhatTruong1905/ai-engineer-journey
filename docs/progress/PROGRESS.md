@@ -1,6 +1,6 @@
 # Tiến độ triển khai
 
-Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../AI_ENGINEER_ROADMAP.md). Bản ghi này mô tả việc xây sản phẩm; không phải tiến độ học của người dùng.
+Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEER_ROADMAP.md). Bản ghi này mô tả việc xây sản phẩm; không phải tiến độ học của người dùng.
 
 ## Milestone 1–4
 
@@ -30,9 +30,17 @@ Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../AI_ENGINEER_ROADMA
 - Đồng hồ trong provider cập nhật mỗi phút để activity đổi ngày khi để ứng dụng mở. Quy tắc streak/timezone được kiểm tra bằng unit tests, gồm midnight, DST và leap day.
 - CI workflow đã cấu hình; kết quả kiểm tra trong tài liệu này là kết quả chạy local. Trạng thái chạy CI trên GitHub cần được kiểm tra riêng trên nhánh hoặc PR.
 
+## Tổ chức lại tài liệu
+
+- Đã chuyển roadmap và product context vào `docs/product/`; giữ nội dung curriculum chính thức.
+- Chia tài liệu theo `planning/`, `architecture/`, `guides/`, `learning/`, `progress/`, `contributing/` và `references/`, có [mục lục chung](../README.md).
+- README gốc giữ phần giới thiệu và chạy nhanh; hướng dẫn local, quản lý dữ liệu và quality checks đã chuyển vào tài liệu chuyên đề. CONTRIBUTING gốc liên kết đến quy trình đầy đủ trong `docs/contributing/`.
+- Đã cập nhật hướng dẫn agent, đường dẫn curriculum trong unit test và cấu hình formatter theo vị trí mới.
+- Yêu cầu làm lại giao diện vẫn đang chờ lựa chọn chia sẻ dữ liệu sử dụng của skill Impeccable; bước tổ chức tài liệu không thay đổi UI hoặc dữ liệu học.
+
 ## Bắt đầu học sau MVP
 
-Đọc [STAGE_1_START.md](STAGE_1_START.md) hoặc mở `/guide`. Bài đầu tiên là CLI Python quản lý topic bằng collections/functions/modules/exceptions. Người dùng tự chọn In Progress/Completed và ghi thời gian thực học; việc agent xây MVP không tạo learning progress, notes hoặc study sessions cho người dùng.
+Đọc [STAGE_1_START.md](../learning/STAGE_1_START.md) hoặc mở `/guide`. Bài đầu tiên là CLI Python quản lý topic bằng collections/functions/modules/exceptions. Người dùng tự chọn In Progress/Completed và ghi thời gian thực học; việc agent xây MVP không tạo learning progress, notes hoặc study sessions cho người dùng.
 
 ## Giai đoạn sau
 

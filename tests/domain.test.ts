@@ -7,7 +7,7 @@ import { parseBackup, loadState, saveState, STORAGE_KEY } from '../src/lib/stora
 
 describe('official curriculum and honest progress', () => {
   it('covers every source checklist item and both Stage 4 branches', () => {
-    const source = readFileSync('AI_ENGINEER_ROADMAP.md', 'utf8');
+    const source = readFileSync('docs/product/AI_ENGINEER_ROADMAP.md', 'utf8');
     const learningPart = source.split('## 3.')[0];
     expect(topics).toHaveLength((learningPart.match(/-\s+\[ \]/g) ?? []).length);
     expect(new Set(topics.map((t) => t.id)).size).toBe(40);

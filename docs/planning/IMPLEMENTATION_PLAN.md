@@ -1,6 +1,6 @@
 # Kế hoạch triển khai
 
-Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../AI_ENGINEER_ROADMAP.md). Khi có mâu thuẫn, ưu tiên tài liệu này và yêu cầu trực tiếp của chủ dự án. Tiến độ dưới đây là tiến độ xây sản phẩm, không phải tiến độ học.
+Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEER_ROADMAP.md). Khi có mâu thuẫn, ưu tiên tài liệu này và yêu cầu trực tiếp của chủ dự án. Tiến độ dưới đây là tiến độ xây sản phẩm, không phải tiến độ học.
 
 ## Khảo sát và phân tích
 
@@ -45,4 +45,4 @@ App Router shell → client workspace/views → domain helpers + Zod schema → 
 
 ## Trạng thái
 
-Đã hoàn tất MVP M1–M4 và kiểm tra production build, lint, typecheck, 19 unit tests, 30 E2E cases trên Chromium desktop/mobile. Kết quả, phạm vi kiểm tra và giới hạn nằm trong [PROGRESS.md](PROGRESS.md). M5–M6 là các giai đoạn tiếp theo, chưa triển khai.
+Đã hoàn tất MVP M1–M4 và kiểm tra production build, lint, typecheck, 19 unit tests, 30 E2E cases trên Chromium desktop/mobile. Kết quả, phạm vi kiểm tra và giới hạn nằm trong [PROGRESS.md](../progress/PROGRESS.md). M5–M6 là các giai đoạn tiếp theo, chưa triển khai.
