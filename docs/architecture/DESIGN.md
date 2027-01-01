@@ -170,6 +170,8 @@ Panels and next-topic cards use 14px corners; statistics use 12px. Shared button
 
 ## Components
 
+Account and cloud-session controls extend Settings using the same panels, labeled fields and buttons. The account section spans the settings grid, with form content limited to 48rem and introductory text to 75ch. Loading, account scope, import target and request failures use text labels; cloud and local are never distinguished by color alone.
+
 - **Buttons:** filled accent primary, bordered secondary, transparent ghost and danger variants. All shared buttons have a 44px minimum height. Primary hover brightens to 1.08; secondary hover uses `accent-soft`; disabled controls use 0.5 opacity and a not-allowed cursor. No additional pressed color is defined.
 - **Inputs:** visible labels, panel background, 1px border, 7px corners and at least 44px single-line height. Error text uses `danger`. Search has a shared outlined wrapper.
 - **Navigation:** muted icon-and-label rows; the active route uses `accent-soft` with `accent` text. The numbered stage index uses the same selected treatment, while completed stages use `success`.

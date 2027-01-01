@@ -4,7 +4,7 @@ State lưu tại localStorage key `ai-engineer-journey:v1`. Lần đầu mọi t
 
 Giao diện mặc định tối. Đổi sáng/tối ở thanh trên cùng, Settings → Appearance hoặc trang hướng dẫn. Lựa chọn lưu riêng tại `ai-engineer-journey:theme`, không nằm trong backup học tập v1; import/reset workspace không đổi theme. Khi browser chặn lưu, nút vẫn đổi theme trong lượt mở hiện tại và thông báo chưa lưu được lựa chọn.
 
-Dữ liệu thuộc **origin của trình duyệt**: khác browser, profile, hostname (`localhost` so với `127.0.0.1`) hoặc port sẽ có workspace riêng. Không có đăng nhập hoặc đồng bộ. localStorage có giới hạn dung lượng và có thể mất khi xóa dữ liệu trình duyệt; ứng dụng không mã hóa dữ liệu này.
+Dữ liệu local thuộc **origin của trình duyệt**: khác browser, profile, hostname (`localhost` so với `127.0.0.1`) hoặc port sẽ có workspace riêng. localStorage có giới hạn dung lượng và có thể mất khi xóa dữ liệu trình duyệt; ứng dụng không mã hóa dữ liệu này. Tích hợp [Supabase Auth và cloud sessions](SUPABASE.md) là tùy chọn; khi dùng cloud, các nhóm khác vẫn local và backup/reset ở mục Backup & restore không sửa cloud. Xem hướng dẫn đó để chuyển sessions có xác nhận và export cloud sessions.
 
 Vào Settings → Export backup để giữ bản JSON. Trên thiết bị khác, Import backup, xem tóm tắt và xác nhận Replace workspace. Import thay thế toàn bộ state, không merge; chỉ nhận schema version 1, tối đa 10 MB. Unknown version, unsafe URL, unknown references, duplicate IDs, timestamp lỗi hoặc future session bị từ chối trước khi thay dữ liệu.
 

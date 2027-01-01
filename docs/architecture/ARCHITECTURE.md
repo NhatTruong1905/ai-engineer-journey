@@ -43,6 +43,16 @@ Theme lưu riêng ở `ai-engineer-journey:theme` (`dark`/`light`), không đổ
 
 Mọi màu UI, chart và graph dùng semantic CSS variables. Desktop giữ hàng thống kê trên cùng theo mẫu; mobile đưa bài học tiếp theo trước thống kê để nút học nằm trong màn hình đầu. Status vẫn có nhãn, màu thành công/lỗi tách khỏi màu hành động.
 
+## ADR 006 — Supabase Auth và một nguồn study sessions
+
+Theo yêu cầu bắt đầu backend, dùng `@supabase/supabase-js` trực tiếp từ client workspace. Auth bằng email link/PKCE, SDK xử lý URL exchange, persistence và token refresh. Không có server-rendered private data nên chưa thêm SSR cookies/proxy hoặc FastAPI cho CRUD này. RLS và column grants là ranh giới phân quyền; client chỉ dùng publishable key.
+
+`session-repository.ts` ánh xạ model v1 sang bảng, tải lịch sử bằng cursor và giữ ID khi retry. Update/delete dùng version `updated_at`; trigger database cấp version mới và bảo vệ identity. Import giữ source ID, dùng unique theo owner và bỏ qua duplicate để không ghi đè cloud edits. `database.types.ts` hiện khai báo thủ công khớp migration, chưa phải types được sinh từ remote project.
+
+`use-cloud-sessions.ts` tách auth, request lifecycle, rows và errors; mỗi account có generation để bỏ kết quả cũ. Lock ngăn write/import lặp. Phiên hết hạn giữ lựa chọn cloud, không fallback write sang local; chuyển local cần hành động rõ ràng. `JourneyProvider` trả effective sessions cho analytics, giữ `localState` riêng cho backup/reset và các mutation cũ. Cloud rows không bao giờ được ghi vào localState khi sửa notes hoặc progress.
+
+Migration bật RLS ngay khi tạo bảng, owner CRUD, allowlist 40 topics, validation thời gian/phút/summary và index owner/date. Ngày 01/01/2027 đã áp migration lên project Free riêng trong tổ chức đích, cấu hình `.env` và Auth URL/redirect. Integration test thật trên project test riêng đã pass CRUD/RLS hai tài khoản, refresh token và đọc từ client thứ hai; email/PKCE cá nhân và UI cloud còn chờ nghiệm thu. Kiểm thử SQL nhúng không thay thế kiểm thử Auth/RLS trên project thật. Hướng dẫn và giới hạn vận hành tại [Supabase](../guides/SUPABASE.md).
+
 ## Tham khảo kỹ thuật đã tra cứu
 
 - [Next.js installation](https://nextjs.org/docs/app/getting-started/installation)

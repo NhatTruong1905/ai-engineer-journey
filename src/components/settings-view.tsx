@@ -7,6 +7,7 @@ import { parseBackup, STORAGE_KEY } from '@/lib/storage';
 import { Button } from './ui/button';
 import { Modal } from './ui/dialog';
 import { ThemeToggle } from './theme-toggle';
+import { CloudSettings } from './cloud-settings';
 
 export function downloadText(raw: string, filename: string) {
   const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
@@ -17,7 +18,7 @@ export function downloadText(raw: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function SettingsView() {
-  const { state, update, blocked } = useJourney();
+  const { localState: state, update, blocked, cloud } = useJourney();
   const [timezone, setTimezone] = useState(state.settings.timezone);
   const [goal, setGoal] = useState(state.settings.dailyGoalMinutes);
   const [error, setError] = useState('');
@@ -71,6 +72,7 @@ export function SettingsView() {
   }
   return (
     <div className="settings-grid">
+      <CloudSettings key={cloud.user?.id ?? 'guest'} />
       <section className="panel appearance-panel">
         <div>
           <h2>Appearance</h2>
@@ -137,8 +139,8 @@ export function SettingsView() {
           <HardDrive size={20} />
         </div>
         <p>
-          Your data is stored in this browser. Export backups regularly, especially before clearing
-          browser data or moving devices.
+          This backup covers local browser data. Export backups regularly, especially before
+          clearing browser data or moving devices.
         </p>
         <div className="backup-actions">
           <Button
@@ -186,20 +188,22 @@ export function SettingsView() {
         )}
       </section>
       <section className="panel settings-panel privacy-panel">
-        <span className="tag">LOCAL-FIRST MVP</span>
         <h2>One workspace. Under your control.</h2>
         <p>
-          No account, backend or AI service is connected. Notes, progress and study sessions stay in
-          your browser unless you export them. This device&apos;s browser storage is not encrypted
-          by this app; use it on a trusted device.
+          Notes, topic progress, resources, projects and preferences stay in this browser. Study
+          sessions use Supabase while signed in, and local storage while signed out. This
+          device&apos;s browser storage is not encrypted by this app; use it on a trusted device.
         </p>
-        <p>Cloud sync, authentication and AI assistance belong to later milestones.</p>
+        <p>
+          Local backup, restore and reset do not modify cloud sessions. AI assistance is planned.
+        </p>
       </section>
       <section className="panel settings-panel danger-zone">
         <h2>Reset workspace</h2>
         <p>
-          Remove your notes, sessions, custom resources, project changes and topic progress. The
-          original curriculum resources and project templates will be restored.
+          Remove your local notes, sessions, custom resources, project changes and topic progress.
+          Cloud sessions are kept. The original curriculum resources and project templates will be
+          restored.
         </p>
         <Button variant="destructive" onClick={() => setReset(true)}>
           <RotateCcw size={16} />

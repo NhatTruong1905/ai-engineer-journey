@@ -1,6 +1,6 @@
 # Chạy local
 
-Yêu cầu Node.js 24 LTS và npm (đã kiểm tra trên Node 24.21.0 / npm 11.19.0). Không cần API key, database hoặc tài khoản cloud.
+Yêu cầu Node.js 24 LTS và npm (đã kiểm tra trên Node 24.21.0 / npm 11.19.0). Chế độ local không cần API key, database hoặc tài khoản cloud. Để đăng nhập và lưu study sessions qua thiết bị khác, xem [cấu hình Supabase](SUPABASE.md).
 
 ```bash
 npm ci
