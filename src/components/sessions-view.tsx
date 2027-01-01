@@ -1,5 +1,5 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Plus, Pencil, Trash2, Clock3 } from 'lucide-react';
 import { useJourney } from './journey-provider';
 import { sessionSchema, type StudySession } from '@/lib/schema';
@@ -11,9 +11,11 @@ import { EmptyState, TopicSelect, SearchField } from './shared';
 import { Heatmap } from './heatmap';
 
 export function SessionsView() {
-  const { state, now, update, blocked } = useJourney();
+  const { state, now, deleteSession, blocked, cloud } = useJourney();
   const [editing, setEditing] = useState<StudySession | 'new' | null>(null);
-  const [removing, setRemoving] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<{ id: string; version?: string } | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [search, setSearch] = useState('');
   const [topic, setTopic] = useState('all');
   const study = activity(state.sessions, state.settings.timezone, now);
@@ -86,7 +88,13 @@ export function SessionsView() {
                   variant="ghost"
                   size="icon"
                   aria-label="Delete session"
-                  onClick={() => setRemoving(session.id)}
+                  onClick={() => {
+                    setDeleteError('');
+                    setRemoving({
+                      id: session.id,
+                      version: cloud.rows.find((r) => r.session.id === session.id)?.version,
+                    });
+                  }}
                 >
                   <Trash2 size={15} />
                 </Button>
@@ -113,21 +121,34 @@ export function SessionsView() {
         title="Delete study session?"
         description="Activity totals and streak will be recalculated from your remaining sessions."
       >
+        {deleteError && (
+          <p role="alert" className="form-error">
+            {deleteError}
+          </p>
+        )}
         <div className="dialog-actions">
-          <Button variant="secondary" onClick={() => setRemoving(null)}>
+          <Button variant="secondary" disabled={deleting} onClick={() => setRemoving(null)}>
             Cancel
           </Button>
           <Button
             variant="destructive"
-            onClick={() => {
-              if (
-                !blocked &&
-                update((s) => ({ ...s, sessions: s.sessions.filter((v) => v.id !== removing) }))
-              )
+            disabled={blocked || deleting || cloud.busy}
+            onClick={async () => {
+              if (!removing || deleting) return;
+              setDeleting(true);
+              try {
+                await deleteSession(removing.id, removing.version);
                 setRemoving(null);
+              } catch (cause) {
+                setDeleteError(
+                  cause instanceof Error ? cause.message : 'Delete failed. Try again.',
+                );
+              } finally {
+                setDeleting(false);
+              }
             }}
           >
-            Delete
+            {deleting ? 'Deleting…' : 'Delete'}
           </Button>
         </div>
       </Modal>
@@ -164,21 +185,26 @@ export function SessionEditor({
   );
 }
 function SessionForm({ session, onClose }: { session?: StudySession; onClose: () => void }) {
-  const { update, blocked } = useJourney();
+  const { saveSession, blocked, cloud } = useJourney();
+  const [id] = useState(() => session?.id ?? crypto.randomUUID());
+  const [version] = useState(() => cloud.rows.find((r) => r.session.id === session?.id)?.version);
+  const saving = useRef(false);
+  const [pending, setPending] = useState(false);
   const [topicId, setTopicId] = useState(session?.topicId ?? topics[0].id);
   const [date, setDate] = useState(() => localDateTime(new Date(session?.date ?? Date.now())));
   const [minutes, setMinutes] = useState(session?.durationMinutes ?? 30);
   const [summary, setSummary] = useState(session?.summary ?? '');
   const [error, setError] = useState('');
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
+    if (saving.current) return;
     const time = new Date(date);
     if (Number.isNaN(time.getTime()) || time.getTime() > Date.now()) {
       setError('Choose a valid time in the past or present.');
       return;
     }
     const parsed = sessionSchema.safeParse({
-      id: session?.id ?? crypto.randomUUID(),
+      id,
       topicId,
       date: time.toISOString(),
       durationMinutes: minutes,
@@ -188,13 +214,18 @@ function SessionForm({ session, onClose }: { session?: StudySession; onClose: ()
       setError(parsed.error.issues[0].message);
       return;
     }
-    if (
-      update((s) => ({
-        ...s,
-        sessions: [...s.sessions.filter((v) => v.id !== parsed.data.id), parsed.data],
-      }))
-    )
+    saving.current = true;
+    setPending(true);
+    setError('');
+    try {
+      await saveSession(parsed.data, version);
       onClose();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Save failed. Try again.');
+    } finally {
+      saving.current = false;
+      setPending(false);
+    }
   }
   return (
     <form onSubmit={submit} className="form-stack">
@@ -243,11 +274,16 @@ function SessionForm({ session, onClose }: { session?: StudySession; onClose: ()
         </p>
       )}
       <div className="dialog-actions">
-        <Button variant="secondary" onClick={onClose}>
+        <Button variant="secondary" disabled={pending} onClick={onClose}>
           Cancel
         </Button>
-        <Button type="submit" disabled={blocked}>
-          Save session
+        <Button
+          type="submit"
+          disabled={
+            blocked || pending || cloud.busy || (!!cloud.user && (!cloud.loaded || cloud.loading))
+          }
+        >
+          {pending ? 'Saving…' : 'Save session'}
         </Button>
       </div>
     </form>

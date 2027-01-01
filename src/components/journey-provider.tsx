@@ -2,9 +2,15 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { type LearnerState, stateSchema, createInitialState } from '@/lib/schema';
 import { loadState, saveState, STORAGE_KEY } from '@/lib/storage';
+import { useCloudSessions } from './use-cloud-sessions';
+import { sessionSchema, type StudySession } from '@/lib/schema';
 
 type Context = {
   state: LearnerState;
+  localState: LearnerState;
+  cloud: ReturnType<typeof useCloudSessions>;
+  saveSession: (session: StudySession, version?: string) => Promise<void>;
+  deleteSession: (id: string, version?: string) => Promise<void>;
   now: Date;
   ready: boolean;
   error: string | null;
@@ -14,6 +20,7 @@ type Context = {
 };
 const JourneyContext = createContext<Context | null>(null);
 export function JourneyProvider({ children }: { children: ReactNode }) {
+  const cloud = useCloudSessions();
   const [state, setState] = useState(createInitialState);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +98,53 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
   }
   return (
     <JourneyContext.Provider
-      value={{ state, now, ready, error, blocked, update, dismiss: () => setError(null) }}
+      value={{
+        state:
+          cloud.mode === 'cloud' ? { ...state, sessions: cloud.rows.map((r) => r.session) } : state,
+        localState: state,
+        cloud,
+        async saveSession(session, version) {
+          if (cloud.user) {
+            await cloud.save(session, version);
+            return;
+          }
+          if (cloud.mode === 'cloud')
+            throw new Error(
+              'Your cloud session expired. Sign in again or explicitly choose local mode in Settings.',
+            );
+          if (!cloud.authReady) throw new Error('Wait for authentication to finish.');
+          const parsed = sessionSchema.parse(session);
+          if (Date.parse(parsed.date) > Date.now())
+            throw new Error('Choose a time in the past or present.');
+          if (
+            !update((s) => ({
+              ...s,
+              sessions: [...s.sessions.filter((v) => v.id !== parsed.id), parsed],
+            }))
+          )
+            throw new Error('Session could not be saved. Check the storage notice.');
+        },
+        async deleteSession(id, version) {
+          if (cloud.user) {
+            if (!version) throw new Error('Reload sessions before deleting.');
+            await cloud.remove(id, version);
+            return;
+          }
+          if (cloud.mode === 'cloud')
+            throw new Error('Sign in again before changing cloud sessions.');
+          if (
+            !cloud.authReady ||
+            !update((s) => ({ ...s, sessions: s.sessions.filter((v) => v.id !== id) }))
+          )
+            throw new Error('Session could not be deleted.');
+        },
+        now,
+        ready: ready && cloud.authReady,
+        error,
+        blocked,
+        update,
+        dismiss: () => setError(null),
+      }}
     >
       {children}
     </JourneyContext.Provider>

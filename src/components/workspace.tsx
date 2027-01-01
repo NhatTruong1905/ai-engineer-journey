@@ -51,7 +51,7 @@ const navigation = [
 ] as const;
 
 export function Workspace({ section }: { section: Section }) {
-  const { state, now, ready, error, blocked, dismiss } = useJourney();
+  const { state, now, ready, error, blocked, dismiss, cloud } = useJourney();
   const [menu, setMenu] = useState(false);
   const [logging, setLogging] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
@@ -177,7 +177,9 @@ export function Workspace({ section }: { section: Section }) {
             <span className="avatar">ME</span>
             <div>
               <strong>My learning space</strong>
-              <small>Personal · stored locally</small>
+              <small>
+                {cloud.mode === 'cloud' ? 'Sessions · Supabase' : 'Personal · stored locally'}
+              </small>
             </div>
             <span className="online-dot" />
           </div>
@@ -204,7 +206,7 @@ export function Workspace({ section }: { section: Section }) {
             <ThemeToggle />
             <span className="local-indicator">
               <span className="online-dot" />
-              Local workspace
+              {cloud.mode === 'cloud' ? 'Cloud sessions' : 'Local workspace'}
             </span>
             <span className="topbar-streak">
               <Flame size={15} />
@@ -214,6 +216,29 @@ export function Workspace({ section }: { section: Section }) {
           </div>
         </header>
         <main id="main-content" tabIndex={-1} className="main-content">
+          {cloud.mode === 'cloud' && (
+            <div className="panel" role="status">
+              <p>
+                Cloud sessions · {cloud.user?.email ?? 'Sign in again in Settings'}. Notes,
+                progress, projects and preferences remain local.
+              </p>
+              {!cloud.user && <Link href="/settings">Open account settings →</Link>}
+              {cloud.loading && <p>Loading cloud activity…</p>}
+              {cloud.busy && <p>Saving to Supabase…</p>}
+              {cloud.error && (
+                <p className="form-error">
+                  {cloud.error} Your draft is kept. Reload sessions to retry.
+                </p>
+              )}
+              <Button
+                variant="secondary"
+                disabled={cloud.loading || cloud.busy}
+                onClick={() => void cloud.refresh()}
+              >
+                Reload cloud sessions
+              </Button>
+            </div>
+          )}
           {error && (
             <div role="alert" className="error-banner">
               <AlertTriangle size={19} />
@@ -256,7 +281,12 @@ export function Workspace({ section }: { section: Section }) {
                     }
                   </p>
                 </div>
-                <Button disabled={blocked} onClick={() => setLogging(true)}>
+                <Button
+                  disabled={
+                    blocked || (!!cloud.user && (!cloud.loaded || cloud.loading || cloud.busy))
+                  }
+                  onClick={() => setLogging(true)}
+                >
                   <Plus size={17} />
                   Log study session
                 </Button>
@@ -267,7 +297,7 @@ export function Workspace({ section }: { section: Section }) {
                 {section === 'resources' && <ResourcesView />}
                 {section === 'notes' && <NotesView />}
                 {section === 'projects' && <ProjectsView />}
-                {section === 'sessions' && <SessionsView />}
+                {section === 'sessions' && <SessionsView key={cloud.user?.id ?? 'guest'} />}
                 {section === 'settings' && <SettingsView />}
                 {section === 'ai-mentor' && (
                   <section className="panel mentor-panel">
@@ -308,7 +338,7 @@ export function Workspace({ section }: { section: Section }) {
           )}
         </main>
       </div>
-      <SessionEditor open={logging} onOpenChange={setLogging} />
+      <SessionEditor key={cloud.user?.id ?? 'guest'} open={logging} onOpenChange={setLogging} />
     </div>
   );
 }

@@ -2709,3 +2709,12 @@ h3 {
     order: 5;
   }
 }
+.cloud-settings {
+  grid-column: 1 / -1;
+}
+.cloud-settings > .muted {
+  max-width: 75ch;
+}
+.cloud-settings .form-stack {
+  max-width: 48rem;
+}
