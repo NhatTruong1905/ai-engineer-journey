@@ -2,6 +2,19 @@
 
 Nguồn yêu cầu chính thức: [AI_ENGINEER_ROADMAP.md](../product/AI_ENGINEER_ROADMAP.md). Bản ghi này mô tả việc xây sản phẩm; không phải tiến độ học của người dùng.
 
+## Cập nhật mới nhất — Auth và lưu study sessions
+
+- Đã triển khai migration `study_sessions`, allowlist curriculum, constraints, index, RLS owner CRUD và column grants. Trigger kiểm tra thời gian, bảo vệ identity và cấp version `updated_at`.
+- Đã thêm Supabase client tùy chọn, email magic link/PKCE, đăng xuất, giữ phiên/refresh qua SDK. Khi chưa có cấu hình vẫn dùng local. Phiên cloud hết hạn yêu cầu login lại hoặc chọn local rõ ràng.
+- Đã tách session repository bất đồng bộ và lifecycle auth/request. Create giữ UUID khi retry; update/delete phát hiện conflict; tải lịch sử bằng cursor qua giới hạn 1.000 dòng; đổi tài khoản xóa rows và bỏ kết quả request cũ. Form chờ server xác nhận, giữ nội dung khi lỗi trong lúc còn mở.
+- Dashboard, heatmap, streak và phút học dùng một tập sessions local hoặc cloud. Local learner state và backup/reset giữ nguyên; không tự hoàn thành topic, không tạo lịch sử học cá nhân.
+- Settings có preview chuyển sessions local hoặc backup v1 sang email đích, unique source IDs chống trùng, báo số đã thêm/đã có, giữ local và không ghi đè cloud edits. Có export cloud sessions thành backup v1 với các nhóm dữ liệu local hiện có.
+- Kiểm thử: 30 tests pass (19 domain cũ, 7 repository, 4 SQL PostgreSQL nhúng). Một test Supabase Auth/Data API thật được skip do chưa có project test/credentials được cấp quyền. Migration thật được thực thi trên PGlite với fixture `auth.uid()` và roles; đây không phải nghiệm thu Supabase Auth thật.
+- E2E production local: 36/36 regression pass trên Chromium desktop/Pixel 7 emulation; lượt tổng hợp với 10 ca cloud cũng đạt 46/46. E2E cloud cuối: 12/12 pass với SDK thật và HTTP bị intercept, kiểm tra retry/draft, email feedback/link hết hạn, hết phiên, import lặp, late response sau đổi account. Axe không có violations trên Settings cloud trong phạm vi test. Đã xem screenshot mobile/desktop; detector trả `[]`. Chưa gửi email thật hoặc xác minh redirect qua inbox.
+- Typecheck, lint (không warning), format check và production build pass. Chưa deploy ứng dụng.
+- **Remote còn bị chặn:** chưa có Supabase connection được cấp quyền trong phiên. Chưa tạo project, áp migration, sinh types từ remote hoặc chạy Auth/RLS qua Data API thật. Docker CLI có trên máy nhưng daemon chưa chạy nên chưa chạy Supabase local. DB1–DB5 có mã triển khai nhưng chưa nghiệm thu live; không đánh dấu hoàn tất.
+- Hướng dẫn cấu hình, chuyển dữ liệu và chạy test thật: [SUPABASE.md](../guides/SUPABASE.md). Các mục MVP/UI bên dưới là lịch sử kiểm thử trước tích hợp này.
+
 ## Milestone 1–4
 
 - M1: Đã khởi tạo Next.js/TypeScript/Tailwind/shadcn, shell responsive, curriculum 40 topic, 7 nhóm stage/branch, resources và project templates, schema/storage v1.

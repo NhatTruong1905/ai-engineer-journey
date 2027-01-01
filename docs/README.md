@@ -8,6 +8,7 @@ Nguồn yêu cầu chính thức là **[product/AI_ENGINEER_ROADMAP.md](product/
 - Muốn hiểu mục tiêu và các stage: [roadmap chính thức](product/AI_ENGINEER_ROADMAP.md).
 - Muốn bắt đầu học: [Stage 1](learning/STAGE_1_START.md).
 - Muốn giữ hoặc chuyển dữ liệu: [localStorage và backup](guides/DATA_MANAGEMENT.md).
+- Cấu hình đăng nhập và lưu sessions: [Supabase](guides/SUPABASE.md).
 - Tiếp tục phát triển: [kế hoạch](planning/IMPLEMENTATION_PLAN.md), [kiến trúc](architecture/ARCHITECTURE.md) và [tiến độ](progress/PROGRESS.md).
 - Đợt tiếp theo: [bảng kế hoạch giao diện và Supabase](planning/UI_SUPABASE_PLAN.md).
 - Hệ thống UI: [design tokens và components](architecture/DESIGN.md), [quyết định bố cục](architecture/UI_DESIGN_BRIEF.md).
