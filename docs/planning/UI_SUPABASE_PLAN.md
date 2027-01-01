@@ -1,9 +1,10 @@
 # Kế hoạch cải thiện giao diện và tích hợp Supabase
 
-**Trạng thái:** đã triển khai UI slate/lavender và mã Supabase Auth/session repository/migration. Chưa tạo hoặc kết nối remote project do Supabase MCP chưa được cấp quyền; DB1–DB5 chưa nghiệm thu trên dịch vụ thật. Kết quả kiểm tra thực tế tại [PROGRESS.md](../progress/PROGRESS.md). Nguồn yêu cầu gốc: [AI Engineer Roadmap](../product/AI_ENGINEER_ROADMAP.md).
+**Trạng thái:** đã triển khai UI và mã Supabase Auth/session repository/migration. Đã tạo project chính và test riêng trên gói Free tại Singapore, áp migration, cấu hình `.env` cùng Auth Site URL/redirect. Integration test thật đã pass CRUD/RLS hai tài khoản, refresh token và đọc từ client thứ hai; đã dọn fixtures. Còn chờ xác nhận email/PKCE trên browser cá nhân và nghiệm thu UI cloud đầy đủ, nên chưa đánh dấu toàn bộ DB1–DB5 hoàn tất. Kết quả mới nhất tại [PROGRESS.md](../progress/PROGRESS.md); các trạng thái chờ test trong bảng dưới là ghi nhận trước lượt integration thật. Nguồn yêu cầu: [AI Engineer Roadmap](../product/AI_ENGINEER_ROADMAP.md).
 
 ## Mục tiêu và phạm vi
 
+- Tổ chức Supabase đích đã được người dùng chọn và MCP xác minh quyền; tra cứu [tài khoản, tổ chức và hướng dẫn tiếp nối](../guides/SUPABASE.md#tài-khoản-và-tổ-chức-sử-dụng) trước khi thao tác remote. Kiểm tra lại quyền ở phiên mới, chỉ kết nối lại MCP khi cần.
 - Giúp người học biết nên học gì tiếp theo, đọc nội dung dễ hơn và ghi nhận buổi học nhanh hơn.
 - Phục vụ chủ yếu laptop, cả ban ngày lẫn buổi tối; vẫn dùng được trên điện thoại.
 - Lưu study sessions trên Supabase để truy cập lại khi đăng nhập trên thiết bị khác.
@@ -133,7 +134,7 @@ Database tests chạy với Supabase local hoặc project test tách biệt. Tes
 | Lựa chọn giao diện                                    | Xem và chọn bản preview; quyết định theme cho ban ngày/buổi tối                                | UI1                                 |
 | Lựa chọn telemetry của Impeccable nếu công cụ yêu cầu | Chọn chia sẻ hoặc từ chối; không tự chọn thay người dùng                                       | Trước bước chọn mẫu bằng công cụ đó |
 | Supabase development project hoặc Supabase local      | Dùng project riêng cho development; không tự nâng gói trả phí                                  | DB1                                 |
-| Project URL và publishable key                        | Cấu hình trên máy trong `.env.local`; repository chỉ có `.env.example` với placeholder         | DB2                                 |
+| Project URL và publishable key                        | Cấu hình trên máy trong `.env`; repository chỉ có `.env.example` với placeholder               | DB2                                 |
 | Auth và redirect URLs                                 | Chọn email OTP/link hoặc phương án được người dùng xác nhận; cấu hình callback local tương ứng | DB2                                 |
 | Backup dữ liệu hiện có                                | Export JSON trước migration; giữ bản nguồn cho đến khi kiểm tra xong                           | P0 và DB4                           |
 

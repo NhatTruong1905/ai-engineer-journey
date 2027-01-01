@@ -51,7 +51,7 @@ Theo yêu cầu bắt đầu backend, dùng `@supabase/supabase-js` trực tiế
 
 `use-cloud-sessions.ts` tách auth, request lifecycle, rows và errors; mỗi account có generation để bỏ kết quả cũ. Lock ngăn write/import lặp. Phiên hết hạn giữ lựa chọn cloud, không fallback write sang local; chuyển local cần hành động rõ ràng. `JourneyProvider` trả effective sessions cho analytics, giữ `localState` riêng cho backup/reset và các mutation cũ. Cloud rows không bao giờ được ghi vào localState khi sửa notes hoặc progress.
 
-Migration bật RLS ngay khi tạo bảng, owner CRUD, allowlist 40 topics, validation thời gian/phút/summary và index owner/date. Cấu hình remote chưa được áp dụng do thiếu kết nối Supabase được cấp quyền. Kiểm thử SQL nhúng không thay thế kiểm thử Auth/RLS trên project thật. Hướng dẫn và giới hạn vận hành tại [Supabase](../guides/SUPABASE.md).
+Migration bật RLS ngay khi tạo bảng, owner CRUD, allowlist 40 topics, validation thời gian/phút/summary và index owner/date. Ngày 01/01/2027 đã áp migration lên project Free riêng trong tổ chức đích, cấu hình `.env` và Auth URL/redirect. Integration test thật trên project test riêng đã pass CRUD/RLS hai tài khoản, refresh token và đọc từ client thứ hai; email/PKCE cá nhân và UI cloud còn chờ nghiệm thu. Kiểm thử SQL nhúng không thay thế kiểm thử Auth/RLS trên project thật. Hướng dẫn và giới hạn vận hành tại [Supabase](../guides/SUPABASE.md).
 
 ## Tham khảo kỹ thuật đã tra cứu
 
