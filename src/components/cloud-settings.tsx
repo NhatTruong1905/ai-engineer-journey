@@ -38,8 +38,8 @@ export function CloudSettings() {
       </p>
       {!cloud.configured ? (
         <p>
-          Supabase is not configured. Add the project URL and publishable key to .env.local and
-          restart the app. Local sessions remain available.
+          Supabase is not configured. Add the project URL and publishable key to .env and restart
+          the app. Local sessions remain available.
         </p>
       ) : !cloud.user ? (
         <form onSubmit={signIn} className="form-stack">
