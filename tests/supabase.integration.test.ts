@@ -12,6 +12,7 @@ it.skipIf(!enabled)(
     const key = process.env.SUPABASE_TEST_PUBLISHABLE_KEY!;
     const options = { auth: { persistSession: false, autoRefreshToken: false } };
     const a = createClient<Database>(url, key, options);
+    const secondDevice = createClient<Database>(url, key, options);
     const b = createClient<Database>(url, key, options);
     const anon = createClient<Database>(url, key, options);
     const loginA = await a.auth.signInWithPassword({
@@ -38,6 +39,20 @@ it.skipIf(!enabled)(
     try {
       const saved = await repo.save(local);
       expect((await repo.list()).some((r) => r.session.id === local.id)).toBe(true);
+      const refreshed = await a.auth.refreshSession();
+      expect(refreshed.error).toBeNull();
+      expect(refreshed.data.user?.id).toBe(owner);
+      const secondLogin = await secondDevice.auth.signInWithPassword({
+        email: process.env.SUPABASE_TEST_EMAIL_A!,
+        password: process.env.SUPABASE_TEST_PASSWORD_A!,
+      });
+      expect(secondLogin.error).toBeNull();
+      expect(secondLogin.data.user?.id).toBe(owner);
+      expect(
+        (await sessionRepository(secondDevice, owner).list()).some(
+          (r) => r.session.id === local.id,
+        ),
+      ).toBe(true);
       expect((await repo.save(local)).session.id).toBe(local.id);
       expect(
         (await anon.from('study_sessions').select('*').eq('id', local.id)).error,
@@ -80,11 +95,18 @@ it.skipIf(!enabled)(
       await repo.remove(local.id, changed.version);
       expect((await repo.list()).some((r) => r.session.id === local.id)).toBe(false);
     } finally {
-      await a
+      const cleanup = await a
         .from('study_sessions')
         .delete()
         .in('id', [...createdIds]);
-      await Promise.all([a.auth.signOut(), b.auth.signOut()]);
+      expect(cleanup.error).toBeNull();
+      const remaining = await a
+        .from('study_sessions')
+        .select('id')
+        .in('id', [...createdIds]);
+      expect(remaining.error).toBeNull();
+      expect(remaining.data).toEqual([]);
+      await Promise.all([a.auth.signOut(), b.auth.signOut(), secondDevice.auth.signOut()]);
     }
   },
   60000,
